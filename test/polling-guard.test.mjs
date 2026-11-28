@@ -89,3 +89,12 @@ test('other tools, wrong event, missing command, and malformed input are silent'
     check(run(script, data, fx.env), false);
   }
 });
+
+test('background watcher loops are allowed', () => {
+  const result = run(script, {
+    hook_event_name: 'PreToolUse', tool_name: 'Bash', cwd: fx.dir,
+    tool_input: { command: 'until gh run view 1 | grep -q completed; do sleep 60; done', run_in_background: true },
+  }, fx.env);
+  check(result, false);
+  check(invoke('until gh run view 1 | grep -q completed; do sleep 60; done'), true);
+});

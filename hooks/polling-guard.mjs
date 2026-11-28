@@ -64,6 +64,8 @@ function isStatusCheck(statement) {
 
 await runHook('POLLING', input => {
   if (input.hook_event_name !== 'PreToolUse' || !isShell(input.tool_name)) return;
+  // A background watcher is the recommended pattern: it waits without re-reading context.
+  if (input.tool_input?.run_in_background === true) return;
   const powershell = /^powershell$/i.test(input.tool_name);
   const tokens = shellTokens(input.tool_input?.command, powershell);
   const statements = shellStatements(tokens);

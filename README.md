@@ -33,6 +33,9 @@ Example polling denial:
 > (run_in_background), or a single watcher with a timeout that exits when the
 > condition is met. Avoid repeated tool calls to check status.
 
+Commands started with `run_in_background: true` are never blocked: a single
+background watcher is the pattern the guard recommends.
+
 Example large-read warning:
 
 > Large read guard: this file is 401 KiB (limit 200 KiB). Use Read with
