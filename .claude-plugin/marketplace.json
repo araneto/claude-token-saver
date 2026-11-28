@@ -1,0 +1,12 @@
+{
+  "name": "token-saver",
+  "owner": { "name": "araneto" },
+  "plugins": [
+    {
+      "name": "token-saver",
+      "source": "./",
+      "description": "Context reminders, polling checks, read warnings, and handoff restoration.",
+      "version": "0.1.0"
+    }
+  ]
+}

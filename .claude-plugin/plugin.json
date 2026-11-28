@@ -1,0 +1,8 @@
+{
+  "name": "token-saver",
+  "version": "0.1.0",
+  "description": "Reduce context growth with reminders, polling and read checks, and handoff restoration.",
+  "author": { "name": "araneto" },
+  "license": "MIT",
+  "repository": "https://github.com/araneto/claude-token-saver"
+}
